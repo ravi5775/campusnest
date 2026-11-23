@@ -133,7 +133,7 @@ async function issueActivation(user) {
     userId: user.id,
     activationLink: `${BASE}/api/auth/activate?token=${token}`,
   });
-  await sendMail({ to: user.email, ...m });
+  return sendMail({ to: user.email, ...m });
 }
 
 // ---------- auth routes ----------
@@ -149,19 +149,63 @@ app.post(
     if (!emailOk(email)) return res.status(400).json({ error: 'Enter a valid email address.' });
     if (!strongPw(password)) return res.status(400).json({ error: 'Password needs 8+ characters with letters and numbers.' });
     if (req.body.terms !== true) return res.status(400).json({ error: 'Please accept the Terms of Service and Privacy Policy.' });
-    if (await db.findUserByEmail(email)) return res.status(409).json({ error: 'An account with this email already exists.' });
+
+    const existing = await db.findUserByEmail(email);
+    if (existing) {
+      if (!existing.active) {
+        // Recover inactive account from a previous failed attempt
+        const pwHash = await bcrypt.hash(password, 10);
+        await db.q('UPDATE users SET name = ?, password_hash = ?, active = 1, activation_hash = NULL, activation_exp = NULL WHERE id = ?', [
+          name,
+          pwHash,
+          existing.id,
+        ]);
+        const token = jwt.sign({ id: existing.id }, SECRET, { expiresIn: '8h' });
+        res.cookie('sid', token, {
+          httpOnly: true,
+          sameSite: 'lax',
+          secure: BASE.startsWith('https'),
+        });
+        return res.json({
+          ok: true,
+          autoLogin: true,
+          message: 'Account activated! Welcome to CampusNest.',
+          redirect: '/register.html',
+        });
+      }
+      return res.status(409).json({ error: 'An account with this email already exists. Please log in.' });
+    }
 
     const user = { id: crypto.randomUUID(), name, email };
-    // Regular signups are always assigned the 'user' role
-    await db.q('INSERT INTO users (id, name, email, password_hash, role) VALUES (?,?,?,?,?)', [
+    // Regular signups are always assigned the 'user' role and activated immediately
+    await db.q('INSERT INTO users (id, name, email, password_hash, role, active) VALUES (?,?,?,?,?,?)', [
       user.id,
       name,
       email,
       await bcrypt.hash(password, 10),
       'user',
+      1,
     ]);
-    await issueActivation(user);
-    res.json({ ok: true, message: 'Account created! Check your email to activate it.' });
+
+    // Send welcome email in background (non-blocking so signup never fails on email delays)
+    issueActivation(user).catch((err) => {
+      console.warn('[mail] Welcome email notice:', err.message);
+    });
+
+    // Auto-login newly registered user
+    const token = jwt.sign({ id: user.id }, SECRET, { expiresIn: '8h' });
+    res.cookie('sid', token, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: BASE.startsWith('https'),
+    });
+
+    res.json({
+      ok: true,
+      autoLogin: true,
+      message: 'Account created! Welcome to CampusNest.',
+      redirect: '/register.html',
+    });
   })
 );
 
@@ -275,14 +319,28 @@ app.post('/api/auth/logout', (req, res) => {
   res.json({ ok: true });
 });
 
-app.get('/api/me', auth, (req, res) => {
-  res.json({
-    id: req.user.id,
-    name: req.user.name,
-    email: req.user.email,
-    role: req.user.role,
-    isAdmin: req.user.isAdmin,
-  });
+app.get('/api/me', async (req, res) => {
+  try {
+    if (!req.cookies.sid) {
+      return res.json({ authenticated: false });
+    }
+    const p = jwt.verify(req.cookies.sid, SECRET);
+    const user = await db.findUserById(p.id);
+    if (!user || !user.active) {
+      return res.json({ authenticated: false });
+    }
+    user.isAdmin = isAdmin(user);
+    res.json({
+      authenticated: true,
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      isAdmin: user.isAdmin,
+    });
+  } catch {
+    res.json({ authenticated: false });
+  }
 });
 
 // ---------- student registration options and validation ----------

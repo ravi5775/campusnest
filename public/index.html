@@ -527,7 +527,9 @@ if (msg) history.replaceState({}, '', '/');
 
 // already signed in? go straight to appropriate page
 api('/api/me').then((me) => {
-  location.href = me.isAdmin ? '/admin.html' : '/register.html';
+  if (me && me.authenticated && me.id) {
+    location.href = me.isAdmin ? '/admin.html' : '/register.html';
+  }
 }).catch(() => {});
 
 // ---- LOGIN ----
@@ -575,6 +577,11 @@ $('v-signup').addEventListener('submit', async (e) => {
   const btn = e.submitter; setLoading(btn, true);
   try {
     const r = await api('/api/auth/signup', 'POST', { name, email, password: p1, terms: true });
+    if (r.autoLogin) {
+      showToast(r.message || 'Account created! Welcome to CampusNest.', true);
+      setTimeout(() => location.href = r.redirect || '/register.html', 800);
+      return;
+    }
     $('info-text').textContent = r.message + ' The link is valid for 24 hours.';
     go('info');
   } catch (err) {

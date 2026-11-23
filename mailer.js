@@ -8,18 +8,25 @@ async function getTransporter() {
     const host = process.env.SMTP_HOST || process.env.MTP_HOST;
     const user = process.env.SMTP_USER || process.env.SMTP_USERNAME;
     const rawPass = process.env.SMTP_PASS || process.env.SMTP_PASSWORD;
-    const pass = rawPass ? String(rawPass).replace(/^["']|["']$/g, '') : undefined;
+    const pass = rawPass ? String(rawPass).replace(/['"]/g, '').trim() : undefined;
     const port = Number(process.env.SMTP_PORT || 587);
     const secure = String(process.env.SMTP_SECURE) === 'true';
 
     if (host) {
       console.log(`[mail] Using SMTP server: ${host}:${port} (${user || 'anonymous'})`);
-      return nodemailer.createTransport({
+      const transportOpts = {
         host,
         port,
-        secure,
+        secure: port === 465 || secure,
         auth: user ? { user, pass } : undefined,
-      });
+        connectionTimeout: 10000,
+        greetingTimeout: 10000,
+        socketTimeout: 15000,
+      };
+      if (host.toLowerCase().includes('gmail')) {
+        transportOpts.service = 'gmail';
+      }
+      return nodemailer.createTransport(transportOpts);
     }
 
     // Dev fallback 1: Ethereal fake inbox (needs internet)
@@ -42,28 +49,37 @@ async function getTransporter() {
 }
 
 async function sendMail({ to, subject, html, text }) {
-  const t = await getTransporter();
-  const from = process.env.MAIL_FROM || process.env.EMAIL_FROM || 'CampusNest <user.cad75@gmail.com>';
-  const replyTo = process.env.EMAIL_REPLY_TO || undefined;
-
-  const info = await t.sendMail({
-    from,
-    replyTo,
-    to,
-    subject,
-    html,
-    text,
-  });
-
-  const preview = nodemailer.getTestMessageUrl(info);
-  if (preview) {
-    console.log(`[mail] Preview link for ${to}: ${preview}`);
-  } else if (info.messageId) {
-    console.log(`[mail] Email delivered to ${to} (Message ID: ${info.messageId})`);
-  } else if (info.message) {
-    console.log(`[mail] To: ${to} | ${subject}\n${text}\n`);
+  if (process.env.EMAIL_ENABLED === 'false') {
+    console.log(`[mail] Email disabled (EMAIL_ENABLED=false). Skipped email to ${to}`);
+    return { messageId: 'mock-disabled' };
   }
-  return info;
+  try {
+    const t = await getTransporter();
+    const from = process.env.MAIL_FROM || process.env.EMAIL_FROM || 'CampusNest <user.cad75@gmail.com>';
+    const replyTo = process.env.EMAIL_REPLY_TO || undefined;
+
+    const info = await t.sendMail({
+      from,
+      replyTo,
+      to,
+      subject,
+      html,
+      text,
+    });
+
+    const preview = nodemailer.getTestMessageUrl(info);
+    if (preview) {
+      console.log(`[mail] Preview link for ${to}: ${preview}`);
+    } else if (info.messageId) {
+      console.log(`[mail] Email delivered to ${to} (Message ID: ${info.messageId})`);
+    } else if (info.message) {
+      console.log(`[mail] To: ${to} | ${subject}\n${text}\n`);
+    }
+    return info;
+  } catch (err) {
+    console.error(`[mail] Could not send email to ${to}: ${err.message}`);
+    return { error: err.message, failed: true };
+  }
 }
 
 const shell = (title, body, btnText, link, foot) => `

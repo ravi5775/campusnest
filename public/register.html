@@ -110,7 +110,11 @@ let OPTS, currentStudentId = null;
 (async function init() {
   try {
     const me = await api('/api/me');
-    $('who').textContent = me.name.split(' ')[0];
+    if (!me || !me.id) {
+      location.href = '/';
+      return;
+    }
+    $('who').textContent = (me.name || 'Student').split(' ')[0];
     if (me.isAdmin) {
       $('logout').insertAdjacentHTML(
         'beforebegin',

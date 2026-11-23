@@ -284,7 +284,7 @@ let importData = null;
 (async function init() {
   try {
     CURRENT_USER = await api('/api/me');
-    if (!CURRENT_USER.isAdmin) {
+    if (!CURRENT_USER || !CURRENT_USER.id || !CURRENT_USER.isAdmin) {
       showToast('Admin access required. Redirecting…', false);
       setTimeout(() => (location.href = '/register.html'), 1000);
       return;
