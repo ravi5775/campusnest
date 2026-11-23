@@ -319,6 +319,21 @@ app.post('/api/auth/logout', (req, res) => {
   res.json({ ok: true });
 });
 
+app.get('/api/debug-smtp', async (req, res) => {
+  try {
+    const to = req.query.to || ADMIN_EMAIL;
+    const testResult = await sendMail({
+      to,
+      subject: 'CampusNest SMTP Live Test',
+      html: '<h3>CampusNest SMTP Test</h3><p>If you see this, your Gmail SMTP is working on Railway!</p>',
+      text: 'CampusNest SMTP Test: If you see this, your Gmail SMTP is working on Railway!',
+    });
+    res.json({ ok: true, to, testResult });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
 app.get('/api/me', async (req, res) => {
   try {
     if (!req.cookies.sid) {
