@@ -14,7 +14,18 @@ async function getTransporter() {
 
     if (host) {
       console.log(`[mail] Using SMTP server: ${host}:${port} (${user || 'anonymous'})`);
-      const transportOpts = {
+      if (host.toLowerCase().includes('gmail')) {
+        return nodemailer.createTransport({
+          host: 'smtp.gmail.com',
+          port: 465,
+          secure: true,
+          auth: user ? { user, pass } : undefined,
+          connectionTimeout: 10000,
+          greetingTimeout: 10000,
+          socketTimeout: 15000,
+        });
+      }
+      return nodemailer.createTransport({
         host,
         port,
         secure: port === 465 || secure,
@@ -22,11 +33,7 @@ async function getTransporter() {
         connectionTimeout: 10000,
         greetingTimeout: 10000,
         socketTimeout: 15000,
-      };
-      if (host.toLowerCase().includes('gmail')) {
-        transportOpts.service = 'gmail';
-      }
-      return nodemailer.createTransport(transportOpts);
+      });
     }
 
     // Dev fallback 1: Ethereal fake inbox (needs internet)
