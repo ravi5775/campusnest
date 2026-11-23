@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b6fd6"/>
+      <stop offset="100%" stop-color="#5b40b0"/>
+    </linearGradient>
+    <linearGradient id="centerCore" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd76f"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#2a1f52" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Squircle Rounded App Icon Background -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" filter="url(#glow)"/>
+  <!-- Top Glass Highlight -->
+  <path d="M18 3 C10 3, 3 10, 3 18 L3 32 C12 32, 28 20, 61 24 L61 18 C61 10, 54 3, 46 3 Z" fill="rgba(255,255,255,0.18)"/>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+
+  <!-- CampusNest 6-Orb Ring of Learning -->
+  <g fill="#ede6fb" opacity="0.95">
+    <circle cx="32" cy="16" r="8.5"/>
+    <circle cx="46" cy="24" r="8.5"/>
+    <circle cx="46" cy="40" r="8.5"/>
+    <circle cx="32" cy="48" r="8.5"/>
+    <circle cx="18" cy="40" r="8.5"/>
+    <circle cx="18" cy="24" r="8.5"/>
+  </g>
+
+  <!-- Radiant Golden Center -->
+  <circle cx="32" cy="32" r="10.5" fill="url(#centerCore)"/>
+  <circle cx="32" cy="32" r="10.5" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.8"/>
+
+  <!-- Graduation Cap Emblem -->
+  <path d="M32 26 L40 30.5 L32 35 L24 30.5 Z" fill="#ffffff"/>
+  <path d="M26.5 32.5 L26.5 36.5 C26.5 38.5 37.5 38.5 37.5 36.5 L37.5 32.5" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M39 30.5 L39.5 34.5" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="39.5" cy="35" r="0.8" fill="#ffffff"/>
+</svg>
+

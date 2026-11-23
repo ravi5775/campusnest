@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 620" width="640" height="620" role="img" aria-label="A cozy desk with a laptop, mug, plants and a friendly graduate mascot">
+  <style>
+    .bob{animation:bob 4s ease-in-out infinite;transform-origin:300px 480px}
+    .cap{animation:cap 4s ease-in-out infinite;transform-origin:300px 300px}
+    .steam{animation:steam 3.2s ease-in-out infinite;transform-origin:105px 405px}
+    .steam.b{animation-delay:-1.4s}
+    .cloud{animation:cloud 26s linear infinite}
+    .cloud.b{animation-duration:38s;animation-delay:-14s}
+    .tw{animation:tw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .tw.b{animation-delay:-.9s}.tw.c{animation-delay:-1.7s}
+    .sway{animation:sway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+    .blink{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+    .float{animation:fl 5s ease-in-out infinite}
+    @keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-7px) scale(1.01,.995)}}
+    @keyframes cap{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+    @keyframes steam{0%{transform:translateY(8px) scaleY(.8);opacity:0}30%{opacity:.8}100%{transform:translateY(-34px) scaleY(1.2);opacity:0}}
+    @keyframes cloud{from{transform:translateX(-170px)}to{transform:translateX(170px)}}
+    @keyframes tw{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1);opacity:1}}
+    @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+    @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+    @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#8b6fd6" flood-opacity=".22"/></filter>
+    <filter id="soft2" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#8a5a2b" flood-opacity=".2"/></filter>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d3a4"/><stop offset="1" stop-color="#ebb780"/></linearGradient>
+    <linearGradient id="woodD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c48e"/><stop offset="1" stop-color="#e5ab72"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d6f5"/><stop offset="1" stop-color="#e6f4fd"/></linearGradient>
+    <radialGradient id="blob" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="#d6c8f8"/><stop offset=".55" stop-color="#b39df0"/><stop offset="1" stop-color="#8b6fd6"/></radialGradient>
+    <radialGradient id="mug" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#ffe0ea"/><stop offset="1" stop-color="#f6a9c3"/></radialGradient>
+    <radialGradient id="pot" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#e2d6fb"/><stop offset="1" stop-color="#b59cf0"/></radialGradient>
+    <linearGradient id="lap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1ebe3"/><stop offset="1" stop-color="#cfc4b8"/></linearGradient>
+    <radialGradient id="leaf" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#b9e59a"/><stop offset="1" stop-color="#6fbf6a"/></radialGradient>
+    <clipPath id="glass"><path d="M462 322V170a58 58 0 0 1 116 0V322Z"/></clipPath>
+  </defs>
+
+  <!-- window -->
+  <g filter="url(#soft2)">
+    <path d="M445 336V170a75 75 0 0 1 150 0V336Z" fill="#f4c995"/>
+  </g>
+  <path d="M462 322V170a58 58 0 0 1 116 0V322Z" fill="url(#sky)"/>
+  <g clip-path="url(#glass)">
+    <g class="cloud"><ellipse cx="500" cy="200" rx="30" ry="13" fill="#fff"/><ellipse cx="520" cy="190" rx="20" ry="13" fill="#fff"/></g>
+    <g class="cloud b"><ellipse cx="540" cy="255" rx="26" ry="11" fill="#fff" opacity=".9"/><ellipse cx="556" cy="247" rx="16" ry="10" fill="#fff" opacity=".9"/></g>
+    <ellipse cx="490" cy="330" rx="46" ry="34" fill="#a8dba0"/><ellipse cx="560" cy="334" rx="40" ry="28" fill="#8fd093"/>
+  </g>
+  <rect x="515" y="112" width="10" height="212" rx="5" fill="#f4c995"/>
+  <rect x="462" y="228" width="116" height="10" rx="5" fill="#f4c995"/>
+
+  <!-- pinboard -->
+  <g class="float" filter="url(#soft)">
+    <rect x="338" y="96" width="78" height="96" rx="16" fill="#d3c4f4"/>
+    <rect x="368" y="86" width="18" height="18" rx="9" fill="#b39df0"/>
+    <path d="M364 128c-6-8-18-1-10 8l10 9 10-9c8-9-4-16-10-8Z" fill="#f59ab9"/>
+    <rect x="352" y="156" width="50" height="7" rx="3.5" fill="#efe8fb"/><rect x="352" y="170" width="50" height="7" rx="3.5" fill="#efe8fb"/>
+  </g>
+
+  <!-- shelf -->
+  <rect x="26" y="336" width="200" height="16" rx="8" fill="url(#wood)" filter="url(#soft2)"/>
+  <rect x="150" y="262" width="22" height="74" rx="6" fill="#cdbcf5"/>
+  <rect x="174" y="278" width="20" height="58" rx="6" fill="#f8b4c8"/>
+  <rect x="196" y="270" width="18" height="66" rx="6" fill="#f6c7a8"/>
+  <path d="M46 336h70l-8-52H54Z" fill="url(#pot)"/>
+  <g class="sway"><ellipse cx="62" cy="272" rx="22" ry="14" fill="url(#leaf)" transform="rotate(-30 62 272)"/><ellipse cx="102" cy="268" rx="22" ry="14" fill="url(#leaf)" transform="rotate(30 102 268)"/><ellipse cx="82" cy="252" rx="14" ry="22" fill="url(#leaf)"/></g>
+  <g class="sway" style="animation-delay:-2s"><ellipse cx="50" cy="318" rx="8" ry="22" fill="url(#leaf)" transform="rotate(10 50 318)"/><ellipse cx="38" cy="330" rx="6" ry="16" fill="url(#leaf)"/></g>
+
+  <!-- desk + cabinet -->
+  <rect x="0" y="472" width="640" height="46" rx="22" fill="url(#wood)" filter="url(#soft2)"/>
+  <rect x="34" y="506" width="572" height="120" rx="14" fill="url(#woodD)"/>
+  <rect x="430" y="520" width="150" height="70" rx="14" fill="#f3c999"/><circle cx="505" cy="556" r="7" fill="#e8a76a"/>
+
+  <!-- mascot -->
+  <g class="bob">
+    <ellipse cx="300" cy="486" rx="120" ry="14" fill="#8a5a2b" opacity=".12"/>
+    <circle cx="300" cy="392" r="100" fill="url(#blob)" filter="url(#soft)"/>
+    <ellipse cx="262" cy="338" rx="34" ry="18" fill="#fff" opacity=".35" transform="rotate(-25 262 338)"/>
+    <g class="blink"><ellipse cx="264" cy="378" rx="11" ry="14" fill="#3b2f66"/><ellipse cx="336" cy="378" rx="11" ry="14" fill="#3b2f66"/></g>
+    <circle cx="268" cy="373" r="4" fill="#fff"/><circle cx="340" cy="373" r="4" fill="#fff"/>
+    <ellipse cx="240" cy="404" rx="16" ry="10" fill="#f9a8c4" opacity=".75"/><ellipse cx="360" cy="404" rx="16" ry="10" fill="#f9a8c4" opacity=".75"/>
+    <path d="M286 400q14 14 28 0" fill="none" stroke="#3b2f66" stroke-width="5" stroke-linecap="round"/>
+    <!-- graduation cap -->
+    <g class="cap">
+      <path d="M252 312v26q48 22 96 0v-26Z" fill="#5b4a9e"/>
+      <path d="M300 276 214 308l86 32 86-32Z" fill="#6f5bb8"/>
+      <path d="M300 276 214 308l86 14 86-14Z" fill="#8b77d4" opacity=".8"/>
+      <path d="M386 308v40" stroke="#f6c36b" stroke-width="5" stroke-linecap="round"/><circle cx="386" cy="352" r="8" fill="#f6c36b"/>
+    </g>
+    <ellipse cx="205" cy="470" rx="26" ry="16" fill="#b39df0"/><ellipse cx="395" cy="470" rx="26" ry="16" fill="#b39df0"/>
+  </g>
+
+  <!-- laptop -->
+  <g filter="url(#soft2)">
+    <rect x="178" y="414" width="244" height="66" rx="12" fill="url(#lap)"/>
+    <rect x="156" y="478" width="288" height="12" rx="6" fill="#d9cfc4"/>
+  </g>
+  <g transform="translate(300 446)" opacity=".85"><circle r="5" fill="#fff"/><g fill="#fff"><circle cx="0" cy="-10" r="5"/><circle cx="9.5" cy="-3" r="5"/><circle cx="6" cy="8" r="5"/><circle cx="-6" cy="8" r="5"/><circle cx="-9.5" cy="-3" r="5"/></g><circle r="4" fill="#f6c36b"/></g>
+
+  <!-- mug -->
+  <g filter="url(#soft2)">
+    <path d="M70 424h72v38a22 22 0 0 1-22 22H92a22 22 0 0 1-22-22Z" fill="url(#mug)"/>
+    <path d="M142 436h8a14 14 0 0 1 0 28h-8" fill="none" stroke="#f6a9c3" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="106" cy="425" rx="36" ry="7" fill="#8a5a3b"/>
+    <path d="M106 468c-10-10-22-1-12 9l12 10 12-10c10-10-2-19-12-9Z" fill="#fff" opacity=".85" transform="translate(0 -22) scale(.9) translate(11 0)"/>
+  </g>
+  <path class="steam" d="M96 408q-10-14 0-26t0-24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+  <path class="steam b" d="M118 408q-10-14 0-26t0-24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+
+  <!-- plant right -->
+  <g filter="url(#soft2)"><path d="M474 424h72l-8 56h-56Z" fill="url(#pot)"/></g>
+  <g class="sway"><ellipse cx="494" cy="400" rx="12" ry="30" fill="url(#leaf)" transform="rotate(-20 494 400)"/><ellipse cx="526" cy="400" rx="12" ry="30" fill="url(#leaf)" transform="rotate(20 526 400)"/><ellipse cx="510" cy="390" rx="12" ry="34" fill="url(#leaf)"/></g>
+
+  <!-- sparkles -->
+  <g fill="#fff"><path class="tw" d="M60 190l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z"/><path class="tw b" d="M300 60l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/><path class="tw c" d="M606 90l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/><path class="tw b" d="M236 220l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/></g>
+</svg>

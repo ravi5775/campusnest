@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusNest · Student Registration Portal & Admissions Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<!-- 1. Sticky Navigation Bar -->
+<div class="landing-nav-wrap">
+  <nav class="landing-nav" aria-label="Main Navigation">
+    <a href="#portal" class="nav-brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#a48ae8"><circle cx="24" cy="10" r="8"/><circle cx="36" cy="17" r="8"/><circle cx="36" cy="31" r="8"/><circle cx="24" cy="38" r="8"/><circle cx="12" cy="31" r="8"/><circle cx="12" cy="17" r="8"/></g><circle cx="24" cy="24" r="8" fill="#f6c36b"/></svg>
+      <span>CampusNest</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#portal">Home</a></li>
+      <li><a href="#about">About CampusNest</a></li>
+      <li><a href="#offerings">What We Offer</a></li>
+      <li><a href="#comparison">Advantage</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="#portal" class="nav-btn-sm nav-btn-outline" onclick="go('login')">Sign In</a>
+      <a href="#portal" class="nav-btn-sm nav-btn-solid" onclick="go('signup')">Create Account ✨</a>
+    </div>
+  </nav>
+</div>
+
+<!-- 2. Hero & Login / Registration Stage -->
+<main class="stage" id="portal" style="min-height: calc(100vh - 100px); padding-top: 10px;">
+  <section class="frame">
+    <aside class="left">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#a48ae8"><circle cx="24" cy="10" r="8"/><circle cx="36" cy="17" r="8"/><circle cx="36" cy="31" r="8"/><circle cx="24" cy="38" r="8"/><circle cx="12" cy="31" r="8"/><circle cx="12" cy="17" r="8"/></g><circle cx="24" cy="24" r="8" fill="#f6c36b"/></svg>
+        CampusNest
+      </div>
+      <div style="margin-top:14px">
+        <span class="section-tag" style="background:#fff;box-shadow:0 2px 6px rgba(124,95,201,.15)">🎓 Next-Gen Campus Platform</span>
+      </div>
+      <h1 id="hello" style="margin-top:20px">Welcome back! <span class="em">👋</span></h1>
+      <p id="hello-sub">Sign in to register students in one cozy place. Fast, delightful, and always secure.</p>
+
+      <div style="margin: 22px 0; display: flex; flex-direction: column; gap: 8px;">
+        <div style="display:flex; align-items:center; gap:8px; font-size:.88rem; font-weight:800; color:#54497e">
+          <span style="color:var(--ok)">✓</span> Instant Multi-Step Form Submission
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; font-size:.88rem; font-weight:800; color:#54497e">
+          <span style="color:var(--ok)">✓</span> Live In-Place Application Editing
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; font-size:.88rem; font-weight:800; color:#54497e">
+          <span style="color:var(--ok)">✓</span> Automated Email Receipts & Secure Backups
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <a href="#about" class="nav-btn-sm nav-btn-outline" style="background:rgba(255,255,255,0.7)">Learn About Us ↓</a>
+      </div>
+
+      <img class="scene" src="img/scene.svg" alt="Campus illustration">
+    </aside>
+
+    <div class="formwrap"><div class="formcard">
+
+      <!-- View Selector Tabs -->
+      <div style="display:flex; gap:6px; background:#f0eafc; padding:4px; border-radius:18px; margin-bottom:20px">
+        <button type="button" id="tab-login" class="btn-sm btn-primary" style="flex:1; justify-content:center; box-shadow:none; padding:8px 12px;" onclick="go('login')">Sign In</button>
+        <button type="button" id="tab-signup" class="btn-sm btn-outline" style="flex:1; justify-content:center; box-shadow:none; padding:8px 12px; background:transparent; border-color:transparent" onclick="go('signup')">Sign Up</button>
+      </div>
+
+      <!-- LOGIN VIEW -->
+      <form class="view active" id="v-login" data-title="Welcome back! 👋" data-sub="Sign in to register students in one cozy place." novalidate>
+        <h2>Log in to your account</h2><p class="sub">Great to see you again! 💜</p>
+        <div class="fg"><label for="l-email">Email address</label>
+          <div class="inp"><span class="chipi"><svg><use href="#i-mail"/></svg></span><input id="l-email" type="email" placeholder="Enter your email" autocomplete="email"></div><div class="msg"></div></div>
+        <div class="fg"><label for="l-pass">Password</label>
+          <div class="inp"><span class="chipi"><svg><use href="#i-lock"/></svg></span><input id="l-pass" type="password" placeholder="Enter your password" autocomplete="current-password"><button type="button" class="eye" aria-label="Show password"><svg><use href="#i-eye"/></svg></button></div><div class="msg"></div></div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="l-rem"><span class="box"><svg><use href="#i-tick"/></svg></span>Remember me</label>
+          <a href="#" data-go="forgot">Forgot password?</a>
+        </div>
+        <button class="btn" type="submit">Log in</button>
+        <p class="switch" id="resend-wrap" style="display:none;margin:-2px 0 8px">Didn't get the email? <a href="#" id="resend">Resend activation</a></p>
+        <div class="or">or</div>
+        <button class="btn soft" type="button" data-social="Google"><span class="gmark">G</span>Continue with Google</button>
+        <button class="btn soft" type="button" data-social="Microsoft"><span class="msmark"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></span>Continue with Microsoft</button>
+        <p class="switch">New here? <a href="#" data-go="signup">Sign up</a></p>
+      </form>
+
+      <!-- SIGN UP VIEW -->
+      <form class="view" id="v-signup" data-title="Welcome to CampusNest! 🌸" data-sub="Create your account and start your registration journey with us." novalidate>
+        <h2>Create your account</h2><p class="sub">Let's get started! Fill in your details below. 💜</p>
+        <div class="fg"><label for="s-name">Full name</label>
+          <div class="inp"><span class="chipi"><svg><use href="#i-user"/></svg></span><input id="s-name" type="text" placeholder="Enter your full name" autocomplete="name"></div><div class="msg"></div></div>
+        <div class="fg"><label for="s-email">Email address</label>
+          <div class="inp"><span class="chipi"><svg><use href="#i-mail"/></svg></span><input id="s-email" type="email" placeholder="Enter your email" autocomplete="email"></div><div class="msg"></div></div>
+        <div class="fg"><label for="s-pass">Password</label>
+          <div class="inp"><span class="chipi"><svg><use href="#i-lock"/></svg></span><input id="s-pass" type="password" placeholder="Create a password" autocomplete="new-password"><button type="button" class="eye" aria-label="Show password"><svg><use href="#i-eye"/></svg></button></div><div class="msg"></div></div>
+        <div class="meter"><b id="s-meter"></b></div>
+        <div class="fg"><label for="s-pass2">Confirm password</label>
+          <div class="inp"><span class="chipi"><svg><use href="#i-lock"/></svg></span><input id="s-pass2" type="password" placeholder="Confirm your password" autocomplete="new-password"><button type="button" class="eye" aria-label="Show password"><svg><use href="#i-eye"/></svg></button></div><div class="msg"></div></div>
+        <div class="fg" style="margin-bottom:6px"><label class="check"><input type="checkbox" id="s-terms"><span class="box"><svg><use href="#i-tick"/></svg></span><span>I agree to the <a href="#" data-soon>Terms of Service</a> and <a href="#" data-soon>Privacy Policy</a></span></label><div class="msg"></div></div>
+        <button class="btn" type="submit">Sign up</button>
+        <div class="or">or</div>
+        <button class="btn soft" type="button" data-social="Google"><span class="gmark">G</span>Continue with Google</button>
+        <button class="btn soft" type="button" data-social="Microsoft"><span class="msmark"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></span>Continue with Microsoft</button>
+        <p class="switch">Already have an account? <a href="#" data-go="login">Log in</a></p>
+      </form>
+
+      <!-- FORGOT PASSWORD VIEW -->
+      <form class="view" id="v-forgot" data-title="No worries! 🔑" data-sub="It happens to everyone. We'll email you a safe link to set a new password." novalidate>
+        <h2>Forgot password?</h2><p class="sub">Enter your email and we'll send a reset link (valid 30 minutes).</p>
+        <div class="fg"><label for="f-email">Email address</label>
+          <div class="inp"><span class="chipi"><svg><use href="#i-mail"/></svg></span><input id="f-email" type="email" placeholder="Enter your email" autocomplete="email"></div><div class="msg"></div></div>
+        <button class="btn" type="submit" style="margin-top:8px">Send reset link</button>
+        <p class="switch"><a href="#" data-go="login">← Back to log in</a></p>
+      </form>
+
+      <!-- INFO / EMAIL SENT VIEW -->
+      <div class="view" id="v-info" data-title="Almost there! 📬" data-sub="Open the email we just sent and tap the button inside.">
+        <div class="mailbox">📬</div>
+        <h2 style="margin-top:8px">Check your inbox</h2>
+        <p class="sub" id="info-text"></p>
+        <button class="btn" data-go="login" type="button">Back to log in</button>
+      </div>
+
+    </div></div>
+  </section>
+</main>
+
+<!-- About the Company Section -->
+<section class="landing-section" id="about">
+  <div class="section-header">
+    <span class="section-tag">🌟 Who We Are</span>
+    <h2 class="section-title">About CampusNest</h2>
+    <p class="section-sub">Transforming campus admissions and student enrollment into a joyful, reliable, and stress-free digital experience.</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <h3>Built to make campus life effortless for students and educators</h3>
+      <p>
+        <strong>CampusNest</strong> was founded on a simple premise: registering for university or college should never be stressful. Traditional registration workflows are riddled with lost paper forms, confusing degree lists, manual spreadsheets, and endless queues.
+      </p>
+      <p>
+        Our platform bridges the gap between ambitious students and educational administrators. With an empathetic pastel claymorphism design, real-time input validation, automated notification engines, and a resilient multi-engine database architecture, CampusNest provides institutions with an end-to-end digital registration ecosystem.
+      </p>
+
+      <div class="about-badges">
+        <span class="about-badge">🏛️ Built for Universities</span>
+        <span class="about-badge">⚡ Instant Processing</span>
+        <span class="about-badge">🔒 Encrypted Storage</span>
+        <span class="about-badge">📊 Audit-Ready Data</span>
+      </div>
+    </div>
+
+    <div class="about-pillars">
+      <div class="pillar-card">
+        <div class="pillar-icon">💜</div>
+        <div class="pillar-info">
+          <h4>Student-First Experience</h4>
+          <p>Gentle visual feedback, live progress tracking, and effortless in-place edit modes so students never lose their work.</p>
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon">🛡️</div>
+        <div class="pillar-info">
+          <h4>Institutional Reliability</h4>
+          <p>Zero-data-loss architecture with automated daily JSON and SQL dumps, 30-day retention, and single-click restoration.</p>
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon">🚀</div>
+        <div class="pillar-info">
+          <h4>Administrator Command Center</h4>
+          <p>Real-time analytics, instant multi-criteria student search, degree distribution breakdown, and one-click CSV/JSON exports.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. What We Offer (Our Offerings) -->
+<section class="landing-section" id="offerings">
+  <div class="section-header">
+    <span class="section-tag">💎 What We Offer</span>
+    <h2 class="section-title">Everything Needed for Modern Campus Enrollment</h2>
+    <p class="section-sub">A cohesive suite of enrollment, management, and security features engineered to delight both students and campus administrators.</p>
+  </div>
+
+  <div class="offerings-grid">
+    <!-- Offering 1 -->
+    <div class="offering-card c1">
+      <div>
+        <div class="offering-icon">📝</div>
+        <h3>Intelligent Student Registration</h3>
+        <p>Interactive multi-stage registration with dynamic degree-to-group dependency lists, real-time client & server validation, and celebration confetti upon completion.</p>
+      </div>
+      <span class="offering-tag">Self-Service</span>
+    </div>
+
+    <!-- Offering 2 -->
+    <div class="offering-card c2">
+      <div>
+        <div class="offering-icon">✏️</div>
+        <h3>Live In-Place Application Editing</h3>
+        <p>Students can view and edit their submitted applications directly on the portal with zero friction. Changes immediately update the records with precise timestamp tracking.</p>
+      </div>
+      <span class="offering-tag">Real-Time Sync</span>
+    </div>
+
+    <!-- Offering 3 -->
+    <div class="offering-card c3">
+      <div>
+        <div class="offering-icon">📊</div>
+        <h3>Administrator Command Center</h3>
+        <p>Comprehensive administrative portal offering complete CRUD capabilities, live degree enrollment stats, instant student search, and quick modal editing.</p>
+      </div>
+      <span class="offering-tag">Unified Admin</span>
+    </div>
+
+    <!-- Offering 4 -->
+    <div class="offering-card c4">
+      <div>
+        <div class="offering-icon">📩</div>
+        <h3>Cross-Client Email Notifications</h3>
+        <p>Table-layout HTML email templates verified across Gmail, Outlook, and Apple Mail for account activations, password resets, registration receipts, and daily audit reports.</p>
+      </div>
+      <span class="offering-tag">Automated SMTP</span>
+    </div>
+
+    <!-- Offering 5 -->
+    <div class="offering-card c5">
+      <div>
+        <div class="offering-icon">💾</div>
+        <h3>Automated Dual-Format Backups</h3>
+        <p>Scheduled JSON snapshots and full SQL dumps saved with automated 30-day retention policies, complete with one-click export and instant file-based restore.</p>
+      </div>
+      <span class="offering-tag">Data Protection</span>
+    </div>
+
+    <!-- Offering 6 -->
+    <div class="offering-card c6">
+      <div>
+        <div class="offering-icon">🔒</div>
+        <h3>Enterprise Role-Based Security</h3>
+        <p>Industry-standard Bcrypt password encryption, SHA-256 one-time tokens, httpOnly JWT cookies, rate limiting, and strict server-side route authentication guards.</p>
+      </div>
+      <span class="offering-tag">Bank-Grade Privacy</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Advantage / Comparison Section -->
+<section class="landing-section" id="comparison">
+  <div class="section-header">
+    <span class="section-tag">⚡ The Advantage</span>
+    <h2 class="section-title">Why Universities Choose CampusNest</h2>
+    <p class="section-sub">See the transformative difference between legacy manual enrollment and CampusNest's digital platform.</p>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card old">
+      <div class="compare-header">
+        <span class="compare-badge bad">Legacy Way</span>
+        <h3>Manual & Paper Systems</h3>
+      </div>
+      <ul class="compare-list">
+        <li><span class="mark">✕</span> Physical paperwork, long campus lines, and slow manual entry</li>
+        <li><span class="mark">✕</span> High risk of lost forms, missing contact information, or errors</li>
+        <li><span class="mark">✕</span> Students cannot review or edit details without visiting admissions</li>
+        <li><span class="mark">✕</span> No automated email confirmations or receipt tracking</li>
+        <li><span class="mark">✕</span> Vulnerable to data loss without scheduled automated backup</li>
+      </ul>
+    </div>
+
+    <div class="compare-card new">
+      <div class="compare-header">
+        <span class="compare-badge good">CampusNest Way</span>
+        <h3>Modern Digital Portal</h3>
+      </div>
+      <ul class="compare-list">
+        <li><span class="mark">✓</span> Complete registration from any phone or computer in under 60 seconds</li>
+        <li><span class="mark">✓</span> Instant validation ensures 100% complete and accurate records</li>
+        <li><span class="mark">✓</span> Live in-place edit mode allows students to update info at any time</li>
+        <li><span class="mark">✓</span> Automated instant email delivery with branded registration summary</li>
+        <li><span class="mark">✓</span> Automated dual-format daily backups with single-click restore</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Frequently Asked Questions (FAQ) -->
+<section class="landing-section" id="faq">
+  <div class="section-header">
+    <span class="section-tag">❓ Answers</span>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Everything you need to know about navigating and utilizing CampusNest.</p>
+  </div>
+
+  <div class="faq-grid">
+    <div class="faq-item">
+      <h4><span>✏️</span> Can I edit my form after submitting?</h4>
+      <p>Yes! Once submitted, the registration screen immediately switches into live Edit Mode. You can update your contact, course, or personal details at any time, and the timestamp updates in real-time.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4><span>🛡️</span> How does admin security work?</h4>
+      <p>The admin dashboard is protected by server-side authentication guards. Only the verified default administrator account can access management features, CRUD tables, and backup exports.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4><span>📩</span> What if I don't receive my activation email?</h4>
+      <p>You can click "Resend activation" right on the login form. The system will dispatch a fresh, secure activation link valid for 24 hours.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4><span>💾</span> How are database backups handled?</h4>
+      <p>CampusNest includes automated cron-ready backup scripts generating both structured JSON snapshots and SQL dumps, maintaining a 30-day rolling history with admin email digests.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Footer -->
+<footer class="landing-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#a48ae8"><circle cx="24" cy="10" r="8"/><circle cx="36" cy="17" r="8"/><circle cx="36" cy="31" r="8"/><circle cx="24" cy="38" r="8"/><circle cx="12" cy="31" r="8"/><circle cx="12" cy="17" r="8"/></g><circle cx="24" cy="24" r="8" fill="#f6c36b"/></svg>
+        <span>CampusNest</span>
+      </div>
+      <p class="footer-desc">
+        A next-generation student registration and admissions portal designed with empathy, security, and delightful aesthetics.
+      </p>
+      <div style="margin-top:14px">
+        <span class="status-pill"><span class="status-dot"></span> All Systems Operational</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#portal">Sign In / Register</a></li>
+        <li><a href="#about">About CampusNest</a></li>
+        <li><a href="#offerings">Our Offerings</a></li>
+        <li><a href="#comparison">Platform Advantages</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Features</h4>
+      <ul>
+        <li><a href="#offerings">Student Registration</a></li>
+        <li><a href="#offerings">In-Place Form Edit</a></li>
+        <li><a href="#offerings">Admin Command Center</a></li>
+        <li><a href="#offerings">Automated Backups</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support & Trust</h4>
+      <ul>
+        <li><a href="#faq">Frequently Asked Questions</a></li>
+        <li><a href="#" data-soon>Privacy Policy</a></li>
+        <li><a href="#" data-soon>Terms of Service</a></li>
+        <li><a href="mailto:user.cad75@gmail.com">Contact Support</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>
+      &copy; 2026 CampusNest · Designed & Developed by <strong>Bhargavi</strong>
+    </div>
+    <div>
+      <a href="#portal" class="back-to-top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Widget & Interactive Chat Popup -->
+<div class="wa-widget-container" id="wa-widget">
+  <!-- Tooltip speech callout -->
+  <div class="wa-tooltip" id="wa-tooltip" onclick="toggleWaPopup()">
+    <span>👋 Need help? Chat on WhatsApp!</span>
+    <button type="button" class="wa-tooltip-close" onclick="event.stopPropagation(); $('wa-tooltip').style.display='none'" aria-label="Close tooltip">✕</button>
+  </div>
+
+  <!-- Floating Trigger Button -->
+  <button type="button" class="wa-float-btn" id="wa-trigger-btn" onclick="toggleWaPopup()" title="Chat with CampusNest Admissions on WhatsApp" aria-label="Open WhatsApp Chat">
+    <span class="wa-badge">1</span>
+    <svg viewBox="0 0 448 512" aria-hidden="true">
+      <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+    </svg>
+  </button>
+
+  <!-- Interactive WhatsApp Chat Popup Window -->
+  <div class="wa-popup" id="wa-popup" role="dialog" aria-label="WhatsApp Support">
+    <div class="wa-header">
+      <div class="wa-header-profile">
+        <div class="wa-avatar">
+          <svg viewBox="0 0 448 512" aria-hidden="true">
+            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+          </svg>
+          <div class="wa-avatar-dot"></div>
+        </div>
+        <div class="wa-header-info">
+          <h4>CampusNest Support</h4>
+          <p><span>🟢</span> Online · Replies in seconds</p>
+        </div>
+      </div>
+      <button type="button" class="wa-close-btn" onclick="toggleWaPopup()" aria-label="Close WhatsApp chat">✕</button>
+    </div>
+
+    <div class="wa-body">
+      <div class="wa-msg">
+        <span class="wa-msg-author">CampusNest Admissions · Bhargavi</span>
+        Hi there! 👋 Welcome to CampusNest. Have any questions about course registration, admissions, or account activation? We're here to help!
+        <span class="wa-msg-time" id="wa-time">Just now</span>
+      </div>
+
+      <div style="font-size: .78rem; font-weight: 800; color: #766d62; margin-top: 4px;">Quick Inquiries:</div>
+      <div class="wa-suggestions">
+        <span class="wa-chip" onclick="setWaPrompt('Hello! I need assistance with student registration.')">📝 Registration Help</span>
+        <span class="wa-chip" onclick="setWaPrompt('Hi, which degree and group options are currently open?')">🎓 Course Options</span>
+        <span class="wa-chip" onclick="setWaPrompt('Hello! I have an inquiry about my admission form.')">ℹ️ Admission Inquiry</span>
+      </div>
+    </div>
+
+    <form class="wa-footer" onsubmit="sendWhatsApp(event)">
+      <input type="text" class="wa-input" id="wa-msg-input" placeholder="Type your message to chat..." autocomplete="off">
+      <button type="submit" class="wa-send-btn" title="Redirect & Open WhatsApp" aria-label="Redirect to WhatsApp">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffffff">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+
+function go(name) {
+  document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+  const v = $('v-' + name);
+  if (v) v.classList.add('active');
+  const h = $('hello'), s = $('hello-sub');
+  const t = v ? v.dataset.title || '' : '';
+  if (h) h.innerHTML = t.replace(/(\p{Extended_Pictographic}+)\s*$/u, '<span class="em">$1</span>');
+  if (s) s.textContent = v ? v.dataset.sub || '' : '';
+  document.querySelectorAll('.fg.error').forEach((f) => f.classList.remove('error'));
+
+  // Update tab buttons
+  const tabLogin = $('tab-login');
+  const tabSignup = $('tab-signup');
+  if (tabLogin && tabSignup) {
+    if (name === 'signup') {
+      tabSignup.className = 'btn-sm btn-primary';
+      tabSignup.style.background = 'linear-gradient(180deg,#9b7de0,#7355c8)';
+      tabSignup.style.color = '#fff';
+      tabLogin.className = 'btn-sm btn-outline';
+      tabLogin.style.background = 'transparent';
+      tabLogin.style.borderColor = 'transparent';
+      tabLogin.style.color = 'var(--ink)';
+    } else {
+      tabLogin.className = 'btn-sm btn-primary';
+      tabLogin.style.background = 'linear-gradient(180deg,#9b7de0,#7355c8)';
+      tabLogin.style.color = '#fff';
+      tabSignup.className = 'btn-sm btn-outline';
+      tabSignup.style.background = 'transparent';
+      tabSignup.style.borderColor = 'transparent';
+      tabSignup.style.color = 'var(--ink)';
+    }
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-go]');
+  if (a) { e.preventDefault(); go(a.dataset.go); return; }
+  const soon = e.target.closest('[data-soon]');
+  if (soon) { e.preventDefault(); showToast('Terms & Privacy pages coming soon.', false); return; }
+  const so = e.target.closest('[data-social]');
+  if (so) showToast(`${so.dataset.social} sign-in is not available yet. Use email/password to log in.`, false);
+});
+
+if (location.hash === '#signup') go('signup');
+bindMeter($('s-pass'), $('s-meter'));
+
+// ---- helpers for inline errors ----
+function setErr(inputId, text) {
+  const fg = $(inputId).closest('.fg');
+  if (fg) {
+    fg.classList.toggle('error', !!text);
+    const msg = fg.querySelector('.msg');
+    if (msg) msg.textContent = text || '';
+  }
+}
+const emailOk = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const pwOk = (p) => p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p);
+
+// ---- messages from activation redirect ----
+const msg = new URLSearchParams(location.search).get('msg');
+if (msg === 'activated') showToast('Account activated! You can log in now.');
+if (msg === 'activation_failed') showToast('Activation link is invalid or expired.', false);
+if (msg) history.replaceState({}, '', '/');
+
+// already signed in? go straight to appropriate page
+api('/api/me').then((me) => {
+  location.href = me.isAdmin ? '/admin.html' : '/register.html';
+}).catch(() => {});
+
+// ---- LOGIN ----
+$('v-login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = $('l-email').value.trim(), pass = $('l-pass').value;
+  setErr('l-email', emailOk(email) ? '' : 'Enter a valid email address.');
+  setErr('l-pass', pass ? '' : 'Enter your password.');
+  if (!emailOk(email) || !pass) return;
+  const btn = e.submitter; setLoading(btn, true);
+  try {
+    const res = await api('/api/auth/login', 'POST', { email, password: pass, remember: $('l-rem').checked });
+    showToast(`Welcome back, ${res.name}! Taking you in…`);
+    setTimeout(() => (location.href = res.isAdmin ? '/admin.html' : '/register.html'), 650);
+  } catch (err) {
+    showToast(err.message, false);
+    $('resend-wrap').style.display = err.data && err.data.needsActivation ? 'block' : 'none';
+    if (!err.data || !err.data.needsActivation) setErr('l-pass', 'Check your email and password.');
+  } finally { setLoading(btn, false); }
+});
+
+$('resend').addEventListener('click', async (e) => {
+  e.preventDefault();
+  try {
+    const r = await api('/api/auth/resend', 'POST', { email: $('l-email').value });
+    showToast(r.message);
+  } catch (err) {
+    showToast(err.message, false);
+  }
+});
+
+// ---- SIGN UP ----
+$('v-signup').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = $('s-name').value.trim(), email = $('s-email').value.trim(), p1 = $('s-pass').value, p2 = $('s-pass2').value, terms = $('s-terms').checked;
+  const bad = [
+    [name.length < 2, 's-name', 'Please enter your full name.'],
+    [!emailOk(email), 's-email', 'Enter a valid email address.'],
+    [!pwOk(p1), 's-pass', 'Use 8+ characters with letters and numbers.'],
+    [p1 !== p2 || !p2, 's-pass2', 'Passwords do not match.'],
+    [!terms, 's-terms', 'Please accept the Terms and Privacy Policy.'],
+  ];
+  bad.forEach(([cond, id, text]) => setErr(id, cond ? text : ''));
+  if (bad.some((b) => b[0])) return;
+  const btn = e.submitter; setLoading(btn, true);
+  try {
+    const r = await api('/api/auth/signup', 'POST', { name, email, password: p1, terms: true });
+    $('info-text').textContent = r.message + ' The link is valid for 24 hours.';
+    go('info');
+  } catch (err) {
+    showToast(err.message, false);
+  } finally {
+    setLoading(btn, false);
+  }
+});
+
+// ---- FORGOT ----
+$('v-forgot').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = $('f-email').value.trim();
+  setErr('f-email', emailOk(email) ? '' : 'Enter a valid email address.');
+  if (!emailOk(email)) return;
+  const btn = e.submitter; setLoading(btn, true);
+  try {
+    const r = await api('/api/auth/forgot', 'POST', { email });
+    $('info-text').textContent = r.message;
+    go('info');
+  } catch (err) {
+    showToast(err.message, false);
+  } finally {
+    setLoading(btn, false);
+  }
+});
+
+// ---- WhatsApp Redirect & Popup Logic ----
+let WA_NUMBER = '919848012345';
+api('/api/options').then(o => {
+  if (o && o.whatsappNumber) WA_NUMBER = o.whatsappNumber;
+}).catch(() => {});
+
+function toggleWaPopup() {
+  const p = $('wa-popup');
+  const t = $('wa-tooltip');
+  const isActive = p.classList.toggle('active');
+  if (t) t.style.display = 'none';
+  if (isActive) {
+    const input = $('wa-msg-input');
+    if (input) input.focus();
+    const now = new Date();
+    const timeEl = $('wa-time');
+    if (timeEl) timeEl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+}
+
+function setWaPrompt(text) {
+  const input = $('wa-msg-input');
+  if (input) {
+    input.value = text;
+    input.focus();
+  }
+}
+
+function sendWhatsApp(e) {
+  if (e) e.preventDefault();
+  const input = $('wa-msg-input');
+  const userText = input ? input.value.trim() : '';
+  const message = userText || 'Hello CampusNest Support! I have a question regarding student registration.';
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+</script>
+</body>
+</html>

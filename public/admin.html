@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusNest · Admin Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+</head>
+<body>
+
+<div class="admin-stage">
+  <!-- Top Navigation Bar -->
+  <header class="admin-nav">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#a48ae8"><circle cx="24" cy="10" r="8"/><circle cx="36" cy="17" r="8"/><circle cx="36" cy="31" r="8"/><circle cx="24" cy="38" r="8"/><circle cx="12" cy="31" r="8"/><circle cx="12" cy="17" r="8"/></g><circle cx="24" cy="24" r="8" fill="#f6c36b"/></svg>
+      <span>CampusNest <small style="font-size:0.75rem;background:var(--chip);color:var(--p);padding:3px 10px;border-radius:20px;vertical-align:middle;margin-left:6px">Admin Dashboard</small></span>
+    </div>
+
+    <div class="admin-actions">
+      <div class="admin-user-chip">
+        <div class="admin-avatar" id="admin-avatar">B</div>
+        <div class="admin-info">
+          <h3 id="admin-name">Bhargavi</h3>
+          <p id="admin-email">admin@example.com</p>
+        </div>
+      </div>
+
+      <button class="btn-sm btn-primary" id="btn-add-student">➕ Add Student</button>
+      <button class="btn-sm btn-outline" id="btn-export-json" title="Download database JSON backup">📤 Export JSON</button>
+      <button class="btn-sm btn-outline" id="btn-export-csv" title="Download database CSV spreadsheet">📊 Export CSV</button>
+      <button class="btn-sm btn-outline" id="btn-import-modal">📥 Import Backup</button>
+      <button class="btn-sm btn-outline" id="btn-change-pwd">🔑 Change Password</button>
+      <button class="btn-sm btn-danger-outline" id="btn-logout">Sign out</button>
+    </div>
+  </header>
+
+  <!-- Statistics Cards -->
+  <section class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-icon">🎓</div>
+      <div class="stat-content">
+        <h4>Total Submissions</h4>
+        <div class="stat-val" id="stat-total">0</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-content">
+        <h4>Top Degree</h4>
+        <div class="stat-val" id="stat-top-degree" style="font-size:1.35rem">None</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🌐</div>
+      <div class="stat-content">
+        <h4>Active Degrees</h4>
+        <div class="stat-val" id="stat-degrees-count">0</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🛡️</div>
+      <div class="stat-content">
+        <h4>Admin Account</h4>
+        <div class="stat-val" style="font-size:1.1rem;color:var(--ok)">Single Default Admin</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Forms Table Card -->
+  <main class="admin-card">
+    <div class="card-header">
+      <h2>📋 Submitted Student Registrations <span class="badge badge-purple" id="count-badge">0</span></h2>
+      <div class="card-filters">
+        <input type="text" class="filter-search" id="filter-search" placeholder="🔍 Search ID, Name, Contact, Father...">
+        <select class="filter-select" id="filter-degree">
+          <option value="">All Degrees</option>
+        </select>
+        <button class="btn-sm btn-outline" id="btn-reset-filters">Reset</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name & Gender</th>
+            <th>DOB</th>
+            <th>Degree & Group</th>
+            <th>Father Name</th>
+            <th>Contact</th>
+            <th>Languages</th>
+            <th>Address</th>
+            <th>Submitted At</th>
+            <th style="text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="student-tbody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+    <div class="empty-state" id="empty-state" style="display:none">
+      <div class="empty-icon">🎒</div>
+      <h3>No student submissions found</h3>
+      <p>Try adjusting your search criteria or click "Add Student" above.</p>
+    </div>
+  </main>
+</div>
+
+<!-- =============================================================================
+     MODAL: Add / Edit Student Form
+     ============================================================================= -->
+<div class="modal-overlay" id="modal-student">
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-close>&times;</button>
+    <h2 id="modal-student-title">Add Student Registration</h2>
+    <p class="sub">Manage student database records carefully 💜</p>
+
+    <form id="form-student" novalidate>
+      <input type="hidden" id="edit-id">
+
+      <div class="group-title">Personal Details</div>
+      <div class="grid">
+        <div class="field">
+          <input id="m-studentId" placeholder=" " maxlength="20" required>
+          <label>Student ID *</label>
+          <div class="msg"></div>
+        </div>
+        <div class="field">
+          <input id="m-name" placeholder=" " maxlength="80" required>
+          <label>Student Name *</label>
+          <div class="msg"></div>
+        </div>
+        <div class="field">
+          <select id="m-gender">
+            <option value="">Prefer not to say</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+          <label>Gender (optional)</label>
+          <div class="msg"></div>
+        </div>
+        <div class="field">
+          <input type="date" id="m-dob" required>
+          <label>Date of Birth *</label>
+          <div class="msg"></div>
+        </div>
+        <div class="field full">
+          <textarea id="m-address" placeholder=" " maxlength="300" required></textarea>
+          <label>Address *</label>
+          <div class="msg"></div>
+        </div>
+        <div class="field">
+          <input id="m-fatherName" placeholder=" " maxlength="80" required>
+          <label>Father's Name *</label>
+          <div class="msg"></div>
+        </div>
+        <div class="field">
+          <input id="m-contact" placeholder=" " inputmode="numeric" maxlength="10" required>
+          <label>Contact Number *</label>
+          <div class="msg"></div>
+        </div>
+      </div>
+
+      <div class="group-title" style="margin-top:10px">Course Information</div>
+      <div class="grid">
+        <div class="field">
+          <select id="m-degree" required>
+            <option value="">Select degree</option>
+          </select>
+          <label>Degree Preferred *</label>
+          <div class="msg"></div>
+        </div>
+        <div class="field">
+          <select id="m-group" disabled required>
+            <option value="">Select degree first</option>
+          </select>
+          <label>Group Preferred *</label>
+          <div class="msg"></div>
+        </div>
+      </div>
+
+      <div class="group-title" style="margin-top:10px">Languages Known *</div>
+      <div class="checks" id="m-langs"></div>
+      <div class="err-line" id="m-langErr"></div>
+
+      <div class="actions" style="margin-top:24px">
+        <button class="btn" type="submit" id="btn-save-student">Save Record</button>
+        <button class="btn ghost" type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- =============================================================================
+     MODAL: Import Backup (JSON)
+     ============================================================================= -->
+<div class="modal-overlay" id="modal-import">
+  <div class="modal-box sm">
+    <button type="button" class="modal-close" data-close>&times;</button>
+    <h2>📥 Import Database Backup</h2>
+    <p class="sub">Upload a JSON backup file to restore or add student forms.</p>
+
+    <div style="border:2px dashed var(--line);border-radius:20px;padding:26px 18px;text-align:center;background:#fcfaff;margin-bottom:18px">
+      <input type="file" id="import-file" accept=".json,application/json" style="display:none">
+      <label for="import-file" class="btn-sm btn-outline" style="cursor:pointer;display:inline-block;margin-bottom:10px">
+        📁 Select JSON Backup File
+      </label>
+      <div id="import-filename" style="font-size:0.85rem;color:var(--muted);font-weight:700">No file selected yet</div>
+    </div>
+
+    <div id="import-preview" style="font-size:0.88rem;color:var(--ink);background:#f4effa;padding:12px 16px;border-radius:14px;margin-bottom:18px;display:none">
+      Records detected: <strong id="import-count">0</strong>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="btn-do-import" disabled>Import Data</button>
+      <button class="btn ghost" type="button" data-close>Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- =============================================================================
+     MODAL: Change / Reset Existing Password
+     ============================================================================= -->
+<div class="modal-overlay" id="modal-password">
+  <div class="modal-box sm">
+    <button type="button" class="modal-close" data-close>&times;</button>
+    <h2>🔑 Reset Existing Password</h2>
+    <p class="sub">Update your administrator password securely.</p>
+
+    <form id="form-password" novalidate>
+      <div class="fg">
+        <label for="pwd-current">Current Password</label>
+        <div class="inp">
+          <input id="pwd-current" type="password" placeholder="Enter current password" required>
+          <button type="button" class="eye" aria-label="Show password"><svg style="width:20px;height:20px;stroke:#9a8fc4;fill:none;stroke-width:2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div class="msg"></div>
+      </div>
+
+      <div class="fg">
+        <label for="pwd-new">New Password</label>
+        <div class="inp">
+          <input id="pwd-new" type="password" placeholder="Enter 8+ chars (letters & numbers)" required>
+          <button type="button" class="eye" aria-label="Show password"><svg style="width:20px;height:20px;stroke:#9a8fc4;fill:none;stroke-width:2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div class="msg"></div>
+      </div>
+      <div class="meter"><b id="pwd-meter"></b></div>
+
+      <div class="fg">
+        <label for="pwd-confirm">Confirm New Password</label>
+        <div class="inp">
+          <input id="pwd-confirm" type="password" placeholder="Re-enter new password" required>
+          <button type="button" class="eye" aria-label="Show password"><svg style="width:20px;height:20px;stroke:#9a8fc4;fill:none;stroke-width:2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div class="msg"></div>
+      </div>
+
+      <button class="btn" type="submit" id="btn-save-pwd" style="margin-top:10px">Update Password</button>
+
+      <p class="switch" style="font-size:0.84rem;margin-top:14px">
+        Forgot your password? <a href="#" id="link-forgot-pwd">Send reset link to admin email</a>
+      </p>
+    </form>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let OPTS = { degrees: {}, languages: [] };
+let STUDENTS = [];
+let CURRENT_USER = null;
+let importData = null;
+
+// ---------- Check Admin Auth & Initialize ----------
+(async function init() {
+  try {
+    CURRENT_USER = await api('/api/me');
+    if (!CURRENT_USER.isAdmin) {
+      showToast('Admin access required. Redirecting…', false);
+      setTimeout(() => (location.href = '/register.html'), 1000);
+      return;
+    }
+
+    $('admin-name').textContent = CURRENT_USER.name;
+    $('admin-email').textContent = CURRENT_USER.email;
+    $('admin-avatar').textContent = (CURRENT_USER.name || 'A')[0].toUpperCase();
+
+    // Load options
+    OPTS = await api('/api/options');
+    populateOptions();
+
+    // Load students
+    await loadStudents();
+  } catch {
+    location.href = '/';
+  }
+})();
+
+function populateOptions() {
+  const degFilter = $('filter-degree');
+  const mDegree = $('m-degree');
+
+  degFilter.innerHTML = '<option value="">All Degrees</option>';
+  mDegree.innerHTML = '<option value="">Select degree</option>';
+
+  Object.keys(OPTS.degrees).forEach((d) => {
+    degFilter.insertAdjacentHTML('beforeend', `<option value="${d}">${d}</option>`);
+    mDegree.insertAdjacentHTML('beforeend', `<option value="${d}">${d}</option>`);
+  });
+
+  $('m-langs').innerHTML = OPTS.languages
+    .map((l) => `<label class="chip"><input type="checkbox" name="m-lang" value="${l}"><span>${l}</span></label>`)
+    .join('');
+
+  $('m-dob').max = new Date().toISOString().split('T')[0];
+}
+
+// Handle degree -> group dependency in modal
+$('m-degree').addEventListener('change', (e) => {
+  const grp = $('m-group');
+  const list = OPTS.degrees[e.target.value] || [];
+  grp.disabled = !list.length;
+  grp.innerHTML =
+    `<option value="">${list.length ? 'Select group' : 'Select degree first'}</option>` +
+    list.map((x) => `<option value="${x}">${x}</option>`).join('');
+});
+
+// Clean numeric phone input
+$('m-contact').addEventListener('input', (e) => (e.target.value = e.target.value.replace(/\D/g, '')));
+
+// ---------- Load & Render Students ----------
+async function loadStudents() {
+  const search = $('filter-search').value.trim();
+  const degree = $('filter-degree').value;
+  const q = new URLSearchParams();
+  if (search) q.set('q', search);
+  if (degree) q.set('degree', degree);
+
+  try {
+    const res = await api(`/api/admin/students?${q.toString()}`);
+    STUDENTS = res.students || [];
+    renderStudents(STUDENTS);
+    renderStats(res.stats || {});
+  } catch (err) {
+    showToast(err.message, false);
+  }
+}
+
+function renderStats(stats) {
+  $('stat-total').textContent = stats.totalStudents || 0;
+  $('stat-top-degree').textContent = stats.topDegree || 'None';
+  $('stat-degrees-count').textContent = Object.keys(stats.degreeCounts || {}).length || 0;
+}
+
+function renderStudents(list) {
+  const tbody = $('student-tbody');
+  const empty = $('empty-state');
+  $('count-badge').textContent = list.length;
+
+  if (!list.length) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = list
+    .map((s) => {
+      const langs = Array.isArray(s.languages) ? s.languages : [];
+      const langBadges = langs.map((l) => `<span class="lang-chip">${l}</span>`).join('');
+      const dateFormatted = s.dob ? new Date(s.dob).toLocaleDateString() : '-';
+      const submittedFormatted = s.submittedAt ? new Date(s.submittedAt).toLocaleDateString() : '-';
+
+      return `
+        <tr data-id="${s.id}">
+          <td><span class="badge badge-purple">${escapeHtml(s.studentId)}</span></td>
+          <td><strong>${escapeHtml(s.name)}</strong><br><small style="color:var(--muted)">${escapeHtml(s.gender || 'Not specified')}</small></td>
+          <td>${dateFormatted}</td>
+          <td><span class="badge badge-blue">${escapeHtml(s.degree)}</span><br><small>${escapeHtml(s.group)}</small></td>
+          <td>${escapeHtml(s.fatherName)}</td>
+          <td><code>${escapeHtml(s.contact)}</code></td>
+          <td><div class="lang-chips">${langBadges}</div></td>
+          <td style="max-width:200px;font-size:0.82rem;color:#554877">${escapeHtml(s.address)}</td>
+          <td><small style="color:var(--muted)">${submittedFormatted}</small></td>
+          <td style="text-align:right">
+            <div class="row-actions" style="justify-content:flex-end">
+              <button class="btn-icon" title="Edit Student" onclick="editStudent(${s.id})">✏️</button>
+              <button class="btn-icon del" title="Delete Student" onclick="confirmDeleteStudent(${s.id}, '${escapeHtml(s.name)}')">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    })
+    .join('');
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// Search & filter triggers
+let searchTimer;
+$('filter-search').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(loadStudents, 250);
+});
+$('filter-degree').addEventListener('change', loadStudents);
+$('btn-reset-filters').addEventListener('click', () => {
+  $('filter-search').value = '';
+  $('filter-degree').value = '';
+  loadStudents();
+});
+
+// ---------- Student Modal (Create / Edit) ----------
+$('btn-add-student').addEventListener('click', () => {
+  openStudentModal(null);
+});
+
+function openStudentModal(student) {
+  $('form-student').reset();
+  $('edit-id').value = student ? student.id : '';
+  $('modal-student-title').textContent = student ? `Edit Student: ${student.name}` : 'Add Student Registration';
+  clearFieldErrors('form-student');
+
+  if (student) {
+    $('m-studentId').value = student.studentId || '';
+    $('m-name').value = student.name || '';
+    $('m-gender').value = student.gender || '';
+    $('m-dob').value = student.dob ? student.dob.split('T')[0] : '';
+    $('m-address').value = student.address || '';
+    $('m-fatherName').value = student.fatherName || '';
+    $('m-contact').value = student.contact || '';
+    $('m-degree').value = student.degree || '';
+
+    // Populate group according to degree
+    const list = OPTS.degrees[student.degree] || [];
+    $('m-group').disabled = !list.length;
+    $('m-group').innerHTML =
+      `<option value="">Select group</option>` +
+      list.map((x) => `<option value="${x}">${x}</option>`).join('');
+    $('m-group').value = student.group || '';
+
+    const langs = Array.isArray(student.languages) ? student.languages : [];
+    document.querySelectorAll('[name=m-lang]').forEach((cb) => {
+      cb.checked = langs.includes(cb.value);
+    });
+  } else {
+    $('m-group').disabled = true;
+    $('m-group').innerHTML = '<option value="">Select degree first</option>';
+  }
+
+  $('modal-student').classList.add('active');
+}
+
+window.editStudent = (id) => {
+  const s = STUDENTS.find((x) => x.id === id);
+  if (s) openStudentModal(s);
+};
+
+window.confirmDeleteStudent = async (id, name) => {
+  if (!confirm(`Are you sure you want to permanently delete student ${name}?`)) return;
+  try {
+    const res = await api(`/api/admin/students/${id}`, 'DELETE');
+    showToast(res.message);
+    await loadStudents();
+  } catch (err) {
+    showToast(err.message, false);
+  }
+};
+
+$('form-student').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = $('edit-id').value;
+  const body = {
+    studentId: $('m-studentId').value.trim(),
+    name: $('m-name').value.trim(),
+    gender: $('m-gender').value,
+    dob: $('m-dob').value,
+    address: $('m-address').value.trim(),
+    degree: $('m-degree').value,
+    group: $('m-group').value,
+    fatherName: $('m-fatherName').value.trim(),
+    contact: $('m-contact').value.trim(),
+    languages: [...document.querySelectorAll('[name=m-lang]:checked')].map((c) => c.value),
+  };
+
+  const btn = $('btn-save-student');
+  setLoading(btn, true);
+
+  try {
+    const url = id ? `/api/admin/students/${id}` : '/api/admin/students';
+    const method = id ? 'PUT' : 'POST';
+    const res = await api(url, method, body);
+    showToast(res.message);
+    $('modal-student').classList.remove('active');
+    await loadStudents();
+  } catch (err) {
+    if (err.data && err.data.errors) {
+      Object.keys(err.data.errors).forEach((f) => {
+        const inp = $(`m-${f}`);
+        if (inp) {
+          const fg = inp.closest('.field');
+          if (fg) {
+            fg.classList.add('error');
+            const m = fg.querySelector('.msg');
+            if (m) m.textContent = err.data.errors[f];
+          }
+        }
+      });
+      if (err.data.errors.languages) {
+        $('m-langErr').style.display = 'block';
+        $('m-langErr').textContent = err.data.errors.languages;
+      }
+    }
+    showToast(err.message, false);
+  } finally {
+    setLoading(btn, false);
+  }
+});
+
+// ---------- Backup Export ----------
+$('btn-export-json').addEventListener('click', () => {
+  location.href = '/api/admin/backup/export?format=json';
+  showToast('Downloading JSON backup…');
+});
+
+$('btn-export-csv').addEventListener('click', () => {
+  location.href = '/api/admin/backup/export?format=csv';
+  showToast('Downloading CSV spreadsheet…');
+});
+
+// ---------- Backup Import ----------
+$('btn-import-modal').addEventListener('click', () => {
+  $('import-file').value = '';
+  $('import-filename').textContent = 'No file selected yet';
+  $('import-preview').style.display = 'none';
+  $('btn-do-import').disabled = true;
+  importData = null;
+  $('modal-import').classList.add('active');
+});
+
+$('import-file').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  $('import-filename').textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+  const reader = new FileReader();
+  reader.onload = (evt) => {
+    try {
+      const parsed = JSON.parse(evt.target.result);
+      importData = parsed;
+      const count = Array.isArray(parsed) ? parsed.length : Array.isArray(parsed.students) ? parsed.students.length : 0;
+      $('import-count').textContent = count;
+      $('import-preview').style.display = 'block';
+      $('btn-do-import').disabled = count === 0;
+    } catch {
+      showToast('Invalid JSON file format', false);
+      $('btn-do-import').disabled = true;
+    }
+  };
+  reader.readAsText(file);
+});
+
+$('btn-do-import').addEventListener('click', async () => {
+  if (!importData) return;
+  const btn = $('btn-do-import');
+  setLoading(btn, true);
+
+  try {
+    const res = await api('/api/admin/backup/import', 'POST', importData);
+    showToast(res.message);
+    $('modal-import').classList.remove('active');
+    await loadStudents();
+  } catch (err) {
+    showToast(err.message, false);
+  } finally {
+    setLoading(btn, false);
+  }
+});
+
+// ---------- Change Password Modal ----------
+$('btn-change-pwd').addEventListener('click', () => {
+  $('form-password').reset();
+  clearFieldErrors('form-password');
+  $('pwd-meter').style.width = '0';
+  $('modal-password').classList.add('active');
+});
+
+bindMeter($('pwd-new'), $('pwd-meter'));
+
+$('form-password').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const currentPassword = $('pwd-current').value;
+  const newPassword = $('pwd-new').value;
+  const confirmPassword = $('pwd-confirm').value;
+
+  clearFieldErrors('form-password');
+
+  if (!currentPassword) {
+    setModalErr('pwd-current', 'Please enter your current password.');
+    return;
+  }
+  if (newPassword.length < 8 || !/[A-Za-z]/.test(newPassword) || !/\d/.test(newPassword)) {
+    setModalErr('pwd-new', 'Use 8+ characters with letters and numbers.');
+    return;
+  }
+  if (newPassword !== confirmPassword) {
+    setModalErr('pwd-confirm', 'Passwords do not match.');
+    return;
+  }
+
+  const btn = $('btn-save-pwd');
+  setLoading(btn, true);
+
+  try {
+    const res = await api('/api/auth/change-password', 'POST', { currentPassword, newPassword });
+    showToast(res.message);
+    $('modal-password').classList.remove('active');
+  } catch (err) {
+    showToast(err.message, false);
+    if (err.message.includes('Current password')) {
+      setModalErr('pwd-current', err.message);
+    }
+  } finally {
+    setLoading(btn, false);
+  }
+});
+
+// Trigger forgot password email from admin panel
+$('link-forgot-pwd').addEventListener('click', async (e) => {
+  e.preventDefault();
+  if (!confirm(`Send a password reset email to ${CURRENT_USER.email}?`)) return;
+  try {
+    const res = await api('/api/auth/forgot', 'POST', { email: CURRENT_USER.email });
+    showToast(res.message);
+    $('modal-password').classList.remove('active');
+  } catch (err) {
+    showToast(err.message, false);
+  }
+});
+
+// ---------- Sign Out ----------
+$('btn-logout').addEventListener('click', async () => {
+  try {
+    await api('/api/auth/logout', 'POST');
+    showToast('Signed out. See you soon!');
+    setTimeout(() => (location.href = '/'), 500);
+  } catch {
+    location.href = '/';
+  }
+});
+
+// Modal close handlers
+document.querySelectorAll('[data-close]').forEach((el) => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.modal-overlay').forEach((m) => m.classList.remove('active'));
+  });
+});
+document.querySelectorAll('.modal-overlay').forEach((overlay) => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.classList.remove('active');
+  });
+});
+
+function clearFieldErrors(formId) {
+  document.querySelectorAll(`#${formId} .error`).forEach((f) => f.classList.remove('error'));
+  document.querySelectorAll(`#${formId} .msg`).forEach((m) => (m.textContent = ''));
+}
+function setModalErr(id, text) {
+  const fg = $(id).closest('.fg');
+  if (fg) {
+    fg.classList.toggle('error', !!text);
+    const m = fg.querySelector('.msg');
+    if (m) m.textContent = text || '';
+  }
+}
+</script>
+</body>
+</html>
+
