@@ -319,14 +319,14 @@ app.post('/api/auth/logout', (req, res) => {
   res.json({ ok: true });
 });
 
-app.get('/api/debug-smtp', async (req, res) => {
+app.get('/api/admin/test-email', adminAuth, async (req, res) => {
   try {
-    const to = req.query.to || ADMIN_EMAIL;
+    const to = req.query.to || req.user.email;
     const testResult = await sendMail({
       to,
       subject: 'CampusNest SMTP Live Test',
-      html: '<h3>CampusNest SMTP Test</h3><p>If you see this, your Gmail SMTP is working on Railway!</p>',
-      text: 'CampusNest SMTP Test: If you see this, your Gmail SMTP is working on Railway!',
+      html: '<h3>CampusNest SMTP Test</h3><p>If you see this, your email delivery is working!</p>',
+      text: 'CampusNest SMTP Test: If you see this, your email delivery is working!',
     });
     res.json({ ok: true, to, testResult });
   } catch (err) {
